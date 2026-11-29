@@ -1,0 +1,13 @@
+# Directories
+tmps/
+
+# Compiled files
+*.o
+*.a
+*.so
+*.out
+a.out
+main.c
+# Executables
+test
+test_memory
