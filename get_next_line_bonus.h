@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:48:39 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/30 16:50:14 by askantar         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:20:42 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,9 @@
 
 # include <stdlib.h>
 # include <unistd.h>
-#include <stdint.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1
-# endif
-
-# if BUFFER_SIZE < 0
-#  undef BUFFER_SIZE
-#  define BUFFER_SIZE 0
 # endif
 
 # ifndef MAX_OPEN_FD
