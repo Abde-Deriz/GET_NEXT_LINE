@@ -6,10 +6,9 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:49:00 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/29 21:49:07 by askantar         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:04:01 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "get_next_line_bonus.h"
 

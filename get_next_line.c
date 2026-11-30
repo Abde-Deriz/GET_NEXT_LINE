@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:44:29 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/29 21:59:10 by askantar         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:18:46 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,13 +70,6 @@ static char	*extract_line(char *leftover, int fd)
 {
 	char	*buffer;
 
-	/*
-	1. Integer overflow (the immediate problem)
-	SIZE_MAX + 1 == 0
-	without + 1  
-	Because there isn't enough available memory to allocate that much space.
-	can only allocate INT_MAX  and failed 21...79
-	*/
 	buffer = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
@@ -129,7 +122,8 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
+		return (printf("\n negative buffer size \n"), NULL);
+	printf("\n positive buffer size \n");
 	leftover = extract_line(leftover, fd);
 	if (!leftover || !*leftover)
 		return (free(leftover), leftover = NULL, NULL);
@@ -138,4 +132,3 @@ char	*get_next_line(int fd)
 		return (free(leftover), leftover = NULL, NULL);
 	return (line);
 }
-//18446744073709551615

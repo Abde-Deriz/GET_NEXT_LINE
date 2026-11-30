@@ -6,13 +6,12 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:47:12 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/29 21:58:55 by askantar         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:59:31 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-
-// check norms check old code 
+#include <stdio.h>
 
 static char	*read_buffer(char *leftover, int fd, char *buffer)
 {
@@ -40,13 +39,6 @@ static char	*extract_line(char *leftover, int fd)
 {
 	char	*buffer;
 
-	/*
-	1. Integer overflow (the immediate problem)
-	SIZE_MAX + 1 == 0
-	without + 1  
-	Because there isn't enough available memory to allocate that much space.
-	can only allocate INT_MAX  and failed 21...79
-	*/
 	buffer = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
@@ -95,16 +87,16 @@ static char	*get_line(char **leftover)
 
 char	*get_next_line(int fd)
 {
-	static char	*leftover;
+	static char	*leftover[MAX_OPEN_FD];
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX_OPEN_FD)
 		return (NULL);
-	leftover = extract_line(leftover, fd);
-	if (!leftover || !*leftover)
-		return (free(leftover), leftover = NULL, NULL);
-	line = get_line(&leftover);
+	leftover[fd] = extract_line(leftover[fd], fd);
+	if (!leftover[fd] || !*leftover[fd])
+		return (free(leftover[fd]), leftover[fd] = NULL, NULL);
+	line = get_line(&leftover[fd]);
 	if (!line)
-		return (free(leftover), leftover = NULL, NULL);
+		return (free(leftover[fd]), leftover[fd] = NULL, NULL);
 	return (line);
 }
