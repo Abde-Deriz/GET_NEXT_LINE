@@ -6,43 +6,11 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:44:29 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/30 18:18:46 by askantar         ###   ########.fr       */
+/*   Updated: 2026/11/30 21:09:46 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/*
-
-sumarry for handle int_max is easy , and macro is based by the value represented
-if set int max is become int max if large switched to long..
-for safety casting (size_t)MACRO 
-we only need to handle INT_MAX/MIN and 
-also SIZE_MAX but they failed bcs large GB values then memmory
-+-------------+-------------------------------+-------------------------------+
-| Call        | Function / Operation          | Result                        |
-+-------------+-------------------------------+-------------------------------+
-| First call  | extract_line()                | Initializes leftover to ""   |
-|             | read_buffer()                 | Reads "Hello\nWorld\n"        |
-|             | read()                        | Returns bytes read            |
-|             | extract_line()                | Returns "Hello\nWorld\n"      |
-|             | get_line()                    | Returns "Hello\n"             |
-|             | leftover                     | Becomes "World\n"             |
-+-------------+-------------------------------+-------------------------------+
-| Second call | extract_line()                | Returns existing leftover    |
-|             | read_buffer()                 | Skips reading (newline found) |
-|             | get_line()                    | Returns "World\n"             |
-|             | leftover                     | Becomes NULL                  |
-+-------------+-------------------------------+-------------------------------+
-| Third call  | extract_line()                | Initializes leftover to ""   |
-|             | read_buffer()                 | Calls read()                  |
-|             | read()                        | Returns 0 (EOF)               |
-|             | extract_line()                | Returns NULL                  |
-|             | get_next_line()               | Returns NULL                  |
-+-------------+-------------------------------+-------------------------------+
-*/
-
 #include "get_next_line.h"
-
-// check norms check old code 
 
 static char	*read_buffer(char *leftover, int fd, char *buffer)
 {
@@ -122,8 +90,7 @@ char	*get_next_line(int fd)
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (printf("\n negative buffer size \n"), NULL);
-	printf("\n positive buffer size \n");
+		return (NULL);
 	leftover = extract_line(leftover, fd);
 	if (!leftover || !*leftover)
 		return (free(leftover), leftover = NULL, NULL);

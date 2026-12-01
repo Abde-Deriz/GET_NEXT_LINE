@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:52:15 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/30 18:19:21 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:55:40 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,13 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# if BUFFER_SIZE < 0 // this case for handle gcc to set it before replacement
+#  undef BUFFER_SIZE
+#  define BUFFER_SIZE 0
+# endif
+
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 1
+#  define BUFFER_SIZE 42
 # endif
 
 char	*ft_strjoin(const char *s1, const char *s2);
