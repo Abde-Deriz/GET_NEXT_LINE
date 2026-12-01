@@ -6,12 +6,11 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:47:12 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/30 17:59:31 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:13:04 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-#include <stdio.h>
 
 static char	*read_buffer(char *leftover, int fd, char *buffer)
 {
@@ -20,7 +19,7 @@ static char	*read_buffer(char *leftover, int fd, char *buffer)
 
 	while (!leftover || !fn_line(leftover, '\n'))
 	{
-		bytes_read = read(fd, buffer, (size_t)BUFFER_SIZE);
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
 			return (free(leftover), NULL);
 		if (bytes_read == 0)
@@ -39,7 +38,7 @@ static char	*extract_line(char *leftover, int fd)
 {
 	char	*buffer;
 
-	buffer = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
 	if (!leftover)
@@ -90,7 +89,7 @@ char	*get_next_line(int fd)
 	static char	*leftover[MAX_OPEN_FD];
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX_OPEN_FD)
+	if (fd < 0 || BUFFER_SIZE <= 0 || MAX_OPEN_FD <= 0)
 		return (NULL);
 	leftover[fd] = extract_line(leftover[fd], fd);
 	if (!leftover[fd] || !*leftover[fd])

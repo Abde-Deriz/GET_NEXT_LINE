@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:49:00 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/30 16:04:01 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/01 09:33:42 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,16 +40,18 @@ char	*ft_strdup(const char *s)
 	size_t	i;
 	char	*str;
 
+	if (!s)
+		return (NULL);
 	i = 0;
 	str = malloc((ft_strlen(s) + 1) * sizeof(char));
-	if (str == NULL)
+	if (!str)
 		return (NULL);
 	while (s[i])
 	{
 		str[i] = s[i];
 		i++;
 	}
-	str[i] = '\0' ;
+	str[i] = '\0';
 	return (str);
 }
 

@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:48:39 by askantar          #+#    #+#             */
-/*   Updated: 2026/11/30 18:20:42 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:58:32 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,22 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# if BUFFER_SIZE < 0
+#  undef BUFFER_SIZE
+#  define BUFFER_SIZE 0
+# endif
+
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 1
+#  define BUFFER_SIZE 42
+# endif
+
+# if MAX_OPEN_FD < 0
+#  undef MAX_OPEN_FD
+#  define MAX_OPEN_FD 0
 # endif
 
 # ifndef MAX_OPEN_FD
-#  define MAX_OPEN_FD 1024
+#  define MAX_OPEN_FD 1048576
 # endif
 
 char	*ft_strjoin(const char *s1, const char *s2);
