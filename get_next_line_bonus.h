@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:48:39 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/01 11:58:32 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:31:22 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,9 @@
 #  define MAX_OPEN_FD 1048576
 # endif
 
+size_t	ft_strlen(const char *s);
 char	*ft_strjoin(const char *s1, const char *s2);
-char	*ft_strdup(const char *s);
+char	*ft_strndup(const char *s, size_t n);
 int		fn_line(char const *str, int c);
 char	*get_next_line(int fd);
 

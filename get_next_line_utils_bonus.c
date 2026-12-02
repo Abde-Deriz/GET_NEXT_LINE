@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:49:00 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/01 09:33:42 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:30:45 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,18 +35,22 @@ size_t	ft_strlen(const char *s)
 	return (len);
 }
 
-char	*ft_strdup(const char *s)
+char	*ft_strndup(const char *s, size_t n)
 {
+	size_t	len;
 	size_t	i;
 	char	*str;
 
 	if (!s)
 		return (NULL);
-	i = 0;
-	str = malloc((ft_strlen(s) + 1) * sizeof(char));
+	len = 0;
+	while (s[len] && len < n)
+		len++;
+	str = malloc((len + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
-	while (s[i])
+	i = 0;
+	while (i < len)
 	{
 		str[i] = s[i];
 		i++;

@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:44:29 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/02 16:38:01 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/02 21:29:53 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static char	*extract_line(char *leftover, int fd)
 		return (NULL);
 	if (!leftover)
 	{
-		leftover = ft_strdup("");
+		leftover = ft_strndup("", 1);
 		if (!leftover)
 			return (free(buffer), NULL);
 	}
@@ -67,13 +67,13 @@ static char	*get_line(char **leftover)
 		i++;
 	if ((*leftover)[i] == '\n')
 		i++;
-	line = ft_strdup(*leftover);
+	line = ft_strndup(*leftover, i);
 	if (!line)
 		return (NULL);
 	line[i] = '\0';
 	if ((*leftover)[i] != '\0')
 	{
-		tmp = ft_strdup((*leftover + i));
+		tmp = ft_strndup((*leftover + i), ft_strlen(*leftover + i));
 		if (!tmp)
 			return (free(line), free(*leftover), *leftover = NULL, NULL);
 	}
