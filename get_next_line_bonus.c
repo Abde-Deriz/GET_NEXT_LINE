@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 21:47:12 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/01 14:16:52 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:39:14 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static char	*read_buffer(char *leftover, int fd, char *buffer)
 
 	while (!leftover || !fn_line(leftover, '\n'))
 	{
-		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		bytes_read = read(fd, buffer, (size_t)BUFFER_SIZE);
 		if (bytes_read == -1)
 			return (free(leftover), NULL);
 		if (bytes_read == 0)
@@ -38,7 +38,7 @@ static char	*extract_line(char *leftover, int fd)
 {
 	char	*buffer;
 
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	buffer = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
 	if (!leftover)
