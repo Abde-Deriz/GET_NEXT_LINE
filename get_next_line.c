@@ -6,7 +6,7 @@
 /*   By: askantar <askantar@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 11:44:29 by askantar          #+#    #+#             */
-/*   Updated: 2026/12/02 21:29:53 by askantar         ###   ########.fr       */
+/*   Updated: 2026/12/03 09:17:24 by askantar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static char	*get_line(char **leftover)
 {
 	char	*tmp;
 	char	*line;
-	int		i;
+	size_t		i;
 
 	i = 0;
 	while ((*leftover)[i] && (*leftover)[i] != '\n')
